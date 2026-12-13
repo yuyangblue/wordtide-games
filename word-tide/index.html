@@ -1,0 +1,575 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#07080b">
+  <link rel="icon" type="image/svg+xml" href="icon.svg">
+  <link rel="apple-touch-icon" href="icon-180.png">
+  <link rel="manifest" href="manifest.webmanifest">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="词潮">
+<title>词潮 · 六级打字战</title>
+<link rel="stylesheet" href="styles.css?v=20261212d">
+</head>
+<body>
+
+<div class="aura aura-a"></div>
+<div class="aura aura-b"></div>
+<div id="vignette"></div>
+
+<div class="app">
+
+  <!-- ============ 教学（第一次进来先看这个） ============ -->
+  <section class="screen" id="s-tut">
+    <div class="tut-head">
+      <p class="kicker">十秒上手</p>
+      <h2 class="tut-title">看着中文，把单词敲出来</h2>
+    </div>
+
+    <div class="tut-stage" id="tutStage">
+      <div class="tut-half"><span>过半场 · 亮首字母</span></div>
+      <div class="tut-floor"><span>到底 · 扣一格血</span></div>
+
+      <div class="tut-card" id="tutCard">
+        <span class="tut-pos">v.</span>
+        <div class="tut-cn">废除；取消</div>
+        <div class="tut-ipa">/əˈbɒlɪʃ/</div>
+        <div class="tut-slots" id="tutSlots"></div>
+        <div class="tut-hp"><i id="tutHp"></i></div>
+      </div>
+
+      <div class="tut-dmg" id="tutDmg">+14</div>
+    </div>
+
+    <p class="tut-cap" id="tutCap">词自己往下掉……</p>
+
+    <div class="tut-dots" id="tutDots"><i class="on"></i><i></i><i></i><i></i></div>
+
+    <div class="tut-tips">
+      <span><b>打对</b>就是伤害</span>
+      <span><b>漏词</b>扣一格血</span>
+      <span><b>地图</b>上挑下一间</span>
+    </div>
+
+    <div class="tut-actions">
+      <button class="save-btn" id="btnTutSkip">跳过</button>
+      <button class="save-btn tut-go" id="btnTutGo">知道了</button>
+    </div>
+  </section>
+
+  <!-- ============ 首页 ============ -->
+  <section class="screen is-active" id="s-home">
+    <div class="hero">
+      <p class="kicker">CET-6 · <span id="wordCount">1037</span> 词<span id="customKicker"></span> · 已剔除高考词</p>
+      <h1>词潮</h1>
+      <p class="sub">不给选项。看着中文，把单词敲出来。</p>
+    </div>
+
+    <div class="modes">
+      <button class="mode mode-main" id="btnAbyss">
+        <span class="mode-art" aria-hidden="true">🏰</span>
+        <span class="mode-tag">闯关</span>
+        <span class="mode-name">一关一座地牢</span>
+        <span class="mode-desc" id="lvModeDesc">30 关，每关 29 个词；进关先选遗物，路上有营火、宝库、商人、随机事件</span>
+      </button>
+      <button class="mode" id="btnEndless">
+        <span class="mode-art" aria-hidden="true">🪜</span>
+        <span class="mode-tag" id="endlessTag">深渊</span>
+        <span class="mode-name" id="endlessName">纯地牢，往下爬</span>
+        <span class="mode-desc" id="endlessDesc">没有关卡，房间一直往下开，看你能撑到第几层</span>
+      </button>
+      <button class="mode mode-daily" id="btnDaily">
+        <span class="mode-art" aria-hidden="true">📅</span>
+        <span class="mode-tag" id="dailyTag">今日挑战</span>
+        <span class="mode-name" id="dailyName">静水·逆潮</span>
+        <span class="mode-desc" id="dailyDesc">全服同一张地图、同一批词，今天还没打</span>
+      </button>
+      <button class="mode mode-free" id="btnFree">
+        <span class="mode-art" aria-hidden="true">🎯</span>
+        <span class="mode-tag">自由模式</span>
+        <span class="mode-name">想练哪关点哪关</span>
+        <span class="mode-desc">任意关卡、任意房型，不计星级也不给金币；打错和漏掉的词照常进错词本</span>
+      </button>
+      <button class="mode-restart" id="btnEndlessNew" hidden>不要这次进度，从头爬</button>
+    </div>
+
+    <button class="tut-link" id="btnTut">看一遍教学</button>
+
+    <div class="title-row">
+      <span class="title-tag">称号</span>
+      <b id="titleName">初入词潮</b>
+      <button class="ach-entry" id="btnCodex" type="button">词灵 <b id="codexCount">0</b></button>
+      <button class="ach-entry" id="btnAch" type="button">成就 <b id="achCount">0/13</b></button>
+    </div>
+
+    <div class="skin-row">
+      <span class="title-tag">画风</span>
+      <button class="skin-btn is-on" id="btnSkinNeon" type="button" data-skin="neon">霓虹地牢</button>
+      <button class="skin-btn" id="btnSkinPixel" type="button" data-skin="pixel">像素地牢</button>
+    </div>
+
+    <div class="tools-row">
+      <button class="tool-btn" id="btnImport" type="button">导入词单 <b id="customCount">0</b></button>
+      <button class="tool-btn tool-book" id="btnBook" type="button">错词本 <b id="bookCount">0</b></button>
+    </div>
+
+
+    <p class="book-notice" id="bookNotice" hidden></p>
+
+    <div class="mini" id="miniStats"></div>
+
+    <div class="due-row" id="dueRow" hidden>
+      <button class="due-btn" id="btnDue" type="button">
+        <span class="due-tag">到期</span>
+        <b id="dueText">今天还有 0 个词该认一遍</b>
+        <i>按间隔重复排的，不是漏词</i>
+      </button>
+    </div>
+
+    <p class="today-line" id="todayLine" hidden></p>
+
+    <div class="leak-board" id="leakBoard" hidden>
+      <div class="leak-head"><span class="title-tag">易漏词</span><b>漏过最多次的词</b></div>
+      <ol class="leak-list" id="leakList"></ol>
+      <p class="leak-tip" id="leakTip"></p>
+    </div>
+
+    <div class="cloud-box" id="cloudBox">
+      <div class="cloud-head">
+        <i class="cloud-dot" id="cloudDot"></i>
+        <span id="cloudText">进度只存在这台设备</span>
+      </div>
+
+      <div class="cloud-actions" id="cloudActions">
+        <button class="save-btn" id="btnCloudOpen">登录同步进度</button>
+        <button class="save-btn" id="btnCloudSync" hidden>立即同步</button>
+        <button class="save-btn" id="btnCloudOut" hidden>退出登录</button>
+      </div>
+
+      <form class="cloud-form" id="cloudForm" hidden novalidate>
+        <div class="cloud-tabs" id="cloudTabs" role="tablist" aria-label="登录方式">
+          <button class="cloud-tab is-on" type="button" data-kind="email" role="tab">邮箱</button>
+          <button class="cloud-tab" type="button" data-kind="phone" role="tab">手机号</button>
+        </div>
+        <input class="cloud-input" id="cloudAccount" type="email" name="account"
+               inputmode="email" autocomplete="email" spellcheck="false"
+               placeholder="邮箱地址" aria-label="邮箱或手机号">
+        <div class="cloud-row">
+          <input class="cloud-input cloud-code" id="cloudCode" type="text" name="code"
+                 inputmode="numeric" autocomplete="one-time-code" maxlength="8"
+                 placeholder="收到的验证码" aria-label="验证码">
+          <button class="save-btn cloud-send" id="btnCloudSend" type="button">获取验证码</button>
+        </div>
+        <button class="save-btn cloud-submit" id="btnCloudSubmit" type="submit">登录 / 注册</button>
+        <p class="cloud-err" id="cloudErr" role="status"></p>
+      </form>
+    </div>
+
+    <p class="save-note" id="saveNote"></p>
+
+    <p class="tip">用实体键盘玩；中文输入法记得切到英文</p>
+  </section>
+
+  <!-- ============ 选关 ============ -->
+  <section class="screen" id="s-map">
+    <div class="map-top">
+      <button class="hud-back" id="btnBackMap" aria-label="返回">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg>
+      </button>
+      <div class="map-info">
+        <span class="kicker" id="mapDepth">第 1 轮</span>
+        <span class="map-step" id="mapStep">已过 0 关</span>
+      </div>
+    </div>
+
+    <p class="map-hint" id="mapHint">每关是一座地牢：打完战斗房间、守住最后一关，拿下全部 24 个词</p>
+
+    <div class="lv-resume" id="lvResume" hidden></div>
+
+    <div class="lv-grid" id="lvGrid"></div>
+  </section>
+
+  <!-- ============ 地牢房间 ============ -->
+  <section class="screen" id="s-dungeon">
+    <div class="map-top">
+      <button class="hud-back" id="btnBackDg" aria-label="返回">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg>
+      </button>
+      <div class="map-info">
+        <span class="kicker" id="dgTitle">第 1 关 · 地牢</span>
+        <span class="map-step" id="dgStep">余 12 词</span>
+      </div>
+      <div class="hp-dots" id="dgHp"></div>
+    </div>
+
+    <p class="map-hint" id="dgHint">选一个房间往上走</p>
+    <button class="map-hint map-hint-review" id="dgReview" type="button" hidden></button>
+    <div class="map-legend" id="dgLegend" hidden></div>
+
+    <div class="map-canvas" id="mapCanvas"></div>
+
+    <div class="map-flash" id="mapFlash"></div>
+
+    <button class="dg-skill" id="btnSkillBook" type="button" hidden>
+      <span class="dgs-icon" id="dgsIcon">技</span>
+      <span class="dgs-body">
+        <span class="dgs-top"><b id="dgsName">技能</b><em class="dgs-lv" id="dgsLv" hidden>强化</em></span>
+        <span class="dgs-desc" id="dgsDesc"></span>
+      </span>
+      <span class="dgr-caret" aria-hidden="true">›</span>
+    </button>
+
+    <div class="boon-board" id="boonBoard" hidden>
+      <p class="boon-title">深层强化 · 工坊攒的，本局一直生效</p>
+      <div class="boon-list" id="boonList"></div>
+    </div>
+
+    <div class="dg-foot">
+      <span class="gold-chip"><i>金</i><b id="dgGold">0</b></span>
+      <button class="dg-relics" id="btnRelicBook" type="button">
+        <span class="dgr-label">遗物</span>
+        <span class="relic-bar relic-bar-mini" id="dgRelics"></span>
+        <span class="dgr-caret" aria-hidden="true">›</span>
+      </button>
+    </div>
+  </section>
+
+  <!-- ============ 商人 ============ -->
+  <section class="screen" id="s-shop">
+    <p class="kicker">商人 · <span id="shopKicker">金币 0</span></p>
+    <h2 class="reward-title">看看要点什么</h2>
+    <div class="shop-items" id="shopItems"></div>
+    <div class="shop-fuse" id="shopFuse" hidden></div>
+    <button class="ghost-btn shop-leave" id="btnShopLeave">离开</button>
+  </section>
+
+  <!-- ============ 随机事件 ============ -->
+  <section class="screen" id="s-event">
+    <div class="event-card">
+      <span class="event-icon" id="eventIcon">？</span>
+      <h2 class="event-name" id="eventName">事件</h2>
+      <p class="event-text" id="eventText"></p>
+      <div class="event-play" id="eventPlay" hidden></div>
+      <p class="event-result" id="eventResult"></p>
+      <button class="cta" id="btnEventGo"><span>看看会发生什么</span></button>
+    </div>
+  </section>
+
+  <!-- ============ 听音辨义 ============ -->
+  <section class="screen" id="s-listen">
+    <p class="kicker" id="listenKicker">听音辨义 · 1/6</p>
+    <h2 class="reward-title">听一个词，选出它的意思</h2>
+    <p class="listen-sub">六个释义里只有一个对。听不清就再点一次，别靠词形猜。</p>
+
+    <button class="listen-play" id="btnListenPlay" type="button">
+      <span class="lp-icon" aria-hidden="true">▶</span>
+      <span>再听一遍</span>
+    </button>
+    <p class="listen-state" id="listenState">正在播放…</p>
+
+    <div class="listen-cards" id="listenCards"></div>
+
+    <div class="listen-foot">
+      <button class="ghost-btn listen-skip" id="btnListenSkip" type="button">听不到？跳过本房回地图</button>
+    </div>
+  </section>
+
+  <!-- ============ 语境修复 ============ -->
+  <section class="screen" id="s-context">
+    <p class="kicker" id="ctxKicker">选词填空 · 词库 15 选 10</p>
+    <h2 class="reward-title">从词库里挑词，把十个空填上</h2>
+    <p class="ctx-sub" id="ctxSub"></p>
+    <button class="ghost-btn ctx-exit" id="btnCtxExit" type="button">先不做 · 回地图</button>
+    <div class="ctx-passage" id="ctxPassage"></div>
+    <div class="ctx-bankwrap">
+      <p class="ctx-bank-cap">已填 <b id="ctxCount">0/10</b> · 词库 <b id="ctxBankN">15</b> 个词，每个只能用一次</p>
+      <div class="ctx-bank" id="ctxBank"></div>
+    </div>
+    <div class="ctx-explain" id="ctxExplain" hidden></div>
+    <div class="ctx-foot">
+      <button class="cta" id="btnCtxSubmit" type="button" disabled><span>还差 10 个空</span></button>
+      <button class="cta" id="btnCtxNext" type="button" hidden><span>收房回地图</span></button>
+    </div>
+  </section>
+
+  <!-- ============ 一分钟复习（地牢地图上点「可复习」进来） ============ -->
+  <section class="screen" id="s-review">
+    <div class="review-head">
+      <p class="kicker" id="rvKicker">复习 · 1/3</p>
+      <h2 class="reward-title" id="rvTitle">把这一局漏掉的词再认一遍</h2>
+      <button class="ghost-btn rv-exit" id="btnRvExit" type="button">先不复习 · 回地图</button>
+    </div>
+    <div class="review-gain" id="rvGain"></div>
+    <div class="review-main" id="rvMain"></div>
+    <p class="review-state" id="rvState"></p>
+    <div class="review-foot">
+      <button class="ghost-btn rv-map" id="btnRvMap" type="button" hidden>回地图</button>
+      <button class="cta" id="btnRvNext" type="button" hidden><span>下一词</span></button>
+    </div>
+  </section>
+
+  <!-- ============ 错词本（漏过的词一直留着，认熟了才归到「已掌握」） ============ -->
+  <section class="screen" id="s-book">
+    <div class="bk-head">
+      <p class="kicker" id="bkKicker">错词本 · 一直留着</p>
+      <h2 class="reward-title">打错 3 次以上、漏掉的词都在这</h2>
+      <button class="ghost-btn bk-back" id="btnBkBack" type="button">回首页</button>
+    </div>
+    <div class="bk-stat" id="bkStat"></div>
+    <div class="bk-today" id="bkToday"></div>
+    <div class="bk-main" id="bkMain"></div>
+    <p class="bk-tip" id="bkTip"></p>
+    <div class="bk-foot">
+      <button class="cta" id="btnBkTrain" type="button"><span>练这批待认的词</span></button>
+      <button class="bk-loop" id="btnBkLoop" type="button">循环拼写 · 打完一轮接着一轮</button>
+    </div>
+  </section>
+
+  <!-- ============ 自由练习（任意关卡、任意房型，不计星级） ============ -->
+  <section class="screen" id="s-free">
+    <div class="bk-head">
+      <p class="kicker" id="freeKicker">自由练习 · 不计星级</p>
+      <h2 class="reward-title">挑一关、挑一种房，随便练</h2>
+      <button class="ghost-btn bk-back" id="btnFreeBack" type="button">回首页</button>
+    </div>
+    <p class="free-label">练哪一关</p>
+    <div class="free-lvs" id="freeLvs"></div>
+    <p class="free-label">练什么</p>
+    <div class="free-kinds" id="freeKinds"></div>
+    <p class="free-label">这一批几个词</p>
+    <div class="free-nums" id="freeNums"></div>
+    <p class="bk-tip" id="freeTip"></p>
+    <div class="bk-foot">
+      <button class="cta" id="btnFreeGo" type="button"><span>开始练</span></button>
+    </div>
+  </section>
+
+  <!-- ============ 战斗 ============ -->
+  <section class="screen" id="s-game">
+    <header class="hud">
+      <button class="hud-back" id="btnBackBattle" aria-label="返回">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg>
+      </button>
+      <div class="hearts" id="hearts"></div>
+      <span class="shield-chip" id="hudShield" hidden><i>盾</i><b>0</b></span>
+      <span class="combo" id="hudCombo"></span>
+      <div class="skill-dock" id="skillDock" hidden>
+        <button class="skill-btn" id="skillBtn" type="button" aria-label="释放主动技能">
+          <span class="sk-icon" id="skIcon">技</span>
+          <span class="sk-body">
+            <span class="sk-top"><b id="skName">技能</b><em class="sk-lv" id="skLv" hidden>强化</em><span class="sk-hint" id="skHint"></span></span>
+            <span class="sk-bar"><i id="skFill"></i></span>
+          </span>
+        </button>
+      </div>
+      <span class="score" id="hudScore">0</span>
+      <button class="strip-btn" id="btnPause" type="button" aria-label="暂停" title="暂停">❚❚</button>
+      <button class="strip-btn" id="btnSound" type="button" aria-label="声音" aria-pressed="true">🔊</button>
+    </header>
+
+    <div class="battle-strip">
+      <div class="relic-bar" id="battleRelics"></div>
+      <span class="gold-chip"><i>金</i><b id="hudGold">0</b></span>
+    </div>
+
+    <!-- 重听条：刚打过的词留一行，群杀里被合并掉的也能在这里补听 -->
+    <div class="replay-bar" id="replayBar" hidden></div>
+
+    <div class="field" id="field">
+      <div class="frontline"></div>
+      <div class="pause-layer" id="pauseLayer" hidden>
+        <b>已暂停</b>
+        <span>点这里继续</span>
+      </div>
+      <div class="nest-intro" id="nestIntro" hidden>
+        <b>孵化巢：四枚蛋正在倒计时</b>
+        <span>首枚 8 秒后孵出，之后每 6 秒一枚。每打掉一个词踩碎一枚（+2 金），孵出来的词也得清掉。</span>
+        <i>点一下继续</i>
+      </div>
+    </div>
+
+    <div class="typebar" id="typebar">
+      <span class="tb-text" id="tbText">敲首字母锁定目标</span>
+      <button class="tb-back" id="btnBack" type="button" aria-label="退格" title="退格" hidden>⌫</button>
+    </div>
+
+    <div class="keyboard" id="keyboard"></div>
+
+    <input class="ghost-input" id="ghost" autocomplete="off" autocorrect="off"
+           autocapitalize="off" spellcheck="false" aria-label="拼写输入" tabindex="-1">
+  </section>
+
+  <!-- ============ 遗物三选一 ============ -->
+  <section class="screen" id="s-reward">
+    <p class="kicker" id="rewardKicker">战利品</p>
+    <h2 class="reward-title" id="rewardTitle">选一件带走</h2>
+    <p class="reward-sub" id="rewardSub"></p>
+    <div class="relic-choices" id="relicChoices"></div>
+    <button class="reward-skip" id="rewardSkip" type="button" hidden>算了，还是拿一件遗物</button>
+  </section>
+
+  <!-- ============ 结算 ============ -->
+  <section class="screen" id="s-result">
+    <p class="result-eyebrow" id="resultEyebrow">防线失守</p>
+    <h2 class="result-big"><span id="resultKills">0</span><small id="resultUnit">个击毁</small></h2>
+    <div class="star-row" id="starRow"><i></i><i></i><i></i></div>
+    <p class="result-sub" id="resultSub"></p>
+
+    <div class="result-grid">
+      <div class="rstat"><b id="rAcc">0%</b><span>命中率</span></div>
+      <div class="rstat"><b id="rCombo">0</b><span>最长连击</span></div>
+      <div class="rstat"><b id="rSpeed">0.0s</b><span>平均反应</span></div>
+      <div class="rstat"><b id="rLeak">0</b><span>漏过</span></div>
+    </div>
+
+    <div class="review" id="reviewBlock">
+      <h3 id="reviewTitle">这几个没过</h3>
+      <ul id="reviewList"></ul>
+      <button class="review-train" id="btnTrainMissed" type="button" hidden>下一关先考这些</button>
+      <button class="review-book" id="btnBookResult" type="button" hidden>这些都存进错词本了 · 去看</button>
+    </div>
+
+    <div class="carry" id="carryBlock" hidden>
+      <div class="carry-head">
+        <h3>带一件走</h3>
+        <span id="carryNote">下一关开局就带着</span>
+      </div>
+      <div class="carry-list" id="carryList"></div>
+    </div>
+
+    <div class="result-actions">
+      <button class="cta" id="btnAgain"><span id="againLabel">再来一局</span></button>
+      <button class="ghost-btn" id="btnShare" hidden>复制成绩</button>
+      <button class="ghost-btn" id="btnLevels">选关</button>
+      <button class="ghost-btn" id="btnHome">回首页</button>
+    </div>
+  </section>
+
+</div>
+
+<!-- ============ 退出确认 ============ -->
+<div class="modal" id="modalQuit" hidden>
+  <div class="modal-card">
+    <h3 id="quitTitle">放弃这一局？</h3>
+    <p id="quitText">这一局的层数、遗物和分数会清空。已经背过的词记在词库里，不会丢。</p>
+    <div class="modal-actions">
+      <button class="m-btn m-btn-ghost" id="btnStay">继续打</button>
+      <button class="m-btn m-btn-primary" id="btnLeave">退出</button>
+    </div>
+  </div>
+</div>
+
+<!-- ============ 成就 ============ -->
+<div class="modal" id="modalAch" hidden>
+  <div class="modal-card ach-sheet">
+    <div class="rs-head">
+      <h3>成就 <b id="achCount2">0/13</b></h3>
+      <button class="rs-close" id="btnAchClose" type="button" aria-label="关闭">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round" fill="none"/></svg>
+      </button>
+    </div>
+    <p class="rs-sub">带称号的成就达成后可以在这里戴上</p>
+    <div class="ach-list" id="achList"></div>
+  </div>
+</div>
+
+<div class="ach-toast" id="achToast" hidden>
+  <span class="ach-toast-mark">✦</span>
+  <div class="ach-toast-body">
+    <b id="achToastName">成就</b>
+    <span id="achToastDesc"></span>
+  </div>
+</div>
+
+<!-- ============ 词灵图鉴 ============ -->
+<div class="modal" id="modalCodex" hidden>
+  <div class="modal-card codex-sheet">
+    <div class="rs-head">
+      <h3>词灵图鉴 <b id="codexCount2">0</b></h3>
+      <button class="rs-close" id="btnCodexClose" type="button" aria-label="关闭">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round" fill="none"/></svg>
+      </button>
+    </div>
+    <p class="rs-sub" id="codexMem">记忆点 0 · 今日 0/20</p>
+    <div class="codex-stages" id="codexStages"></div>
+    <div class="codex-list" id="codexList"></div>
+  </div>
+</div>
+
+<div class="modal" id="modalImport" hidden>
+  <div class="modal-card import-sheet">
+    <div class="rs-head">
+      <h3>导入词单</h3>
+      <button class="rs-close" id="btnImportClose" type="button" aria-label="关闭">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round" fill="none"/></svg>
+      </button>
+    </div>
+    <p class="rs-sub">一行一个词：<code>word, 词性, 释义, 音标</code>。只写「word 释义」也认，缺的词性留空、音标自动补。</p>
+    <textarea class="import-box" id="importBox" spellcheck="false" placeholder="abate, v, 减轻；缓和, /əˈbeɪt/&#10;abound 大量存在&#10;acumen, n, 敏锐"></textarea>
+    <p class="warn-line">加词会重排关卡：导入后所有关卡星级清零，掌握度、金币、解锁关数保留。</p>
+    <div class="custom-head"><span>词单里已有的词</span><button class="tool-ghost" id="btnClearCustom" type="button" hidden>清空自建词</button></div>
+    <div class="custom-list" id="customList"></div>
+    <div class="import-foot">
+      <span class="import-tip" id="importTip">还没导入过</span>
+      <button class="import-go" id="btnImportGo" type="button">导入并重排关卡</button>
+    </div>
+  </div>
+</div>
+
+<div class="update-bar" id="updateBar" hidden>
+  <span class="update-dot" aria-hidden="true"></span>
+  <div class="update-copy">
+    <b>新版本已就绪</b>
+    <span>回到首页或地图后再刷新，当前进度会保留</span>
+  </div>
+  <button class="update-now" id="btnUpdateNow" type="button">刷新</button>
+  <button class="update-later" id="btnUpdateLater" type="button" aria-label="稍后再说">×</button>
+</div>
+
+<!-- ============ 技能说明 ============ -->
+<div class="modal" id="modalSkill" hidden>
+  <div class="modal-card skill-sheet">
+    <div class="rs-head">
+      <h3>主动技能 <b id="msLv">Lv.1</b></h3>
+      <button class="rs-close" id="btnSkillClose" type="button" aria-label="关闭">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round" fill="none"/></svg>
+      </button>
+    </div>
+    <div class="ms-hero">
+      <span class="ms-icon" id="msIcon">冻</span>
+      <div class="ms-id">
+        <b id="msName">凝滞</b>
+        <span>能量 <i id="msEnergy">0 / 100</i></span>
+      </div>
+    </div>
+    <p class="ms-desc" id="msDesc"></p>
+    <p class="ms-next" id="msNext"></p>
+    <p class="rs-sub">打字充能：敲对字母 +2 · 击毁 +12 · 整词零失误 +8；满 100 后按 Tab / 回车，或点技能按钮释放；词魔在场时充能 ×1.6，打掉小怪再 +6</p>
+  </div>
+</div>
+
+<!-- ============ 遗物一览 ============ -->
+<div class="modal" id="modalRelics" hidden>
+  <div class="modal-card relic-sheet">
+    <div class="rs-head">
+      <h3>遗物 <b id="rsCount">0/0</b></h3>
+      <button class="rs-close" id="btnRelicsClose" type="button" aria-label="关闭">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round" fill="none"/></svg>
+      </button>
+    </div>
+    <p class="rs-sub" id="rsSub">这一关拿到的都在这儿</p>
+    <div class="rs-list" id="rsList"></div>
+  </div>
+</div>
+
+<!-- 云同步 SDK 自托管（原 jsdelivr @dev 版 0.1.4-dev.71e5d1e.202611161655，2026-11-29 快照）：
+     同源加载不吃 CDN 延迟，也不受上游 dev 标签漂移影响；加载失败时 cloud.js 自动降级为本地存档 -->
+<script src="vendor/cloud-sdk.js?v=20261129a"></script>
+<script src="words.js?v=20261212d"></script>
+<script src="cloud.js?v=20261127a"></script>
+<script src="app.js?v=20261212d"></script>
+</body>
+</html>
+

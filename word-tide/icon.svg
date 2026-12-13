@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <title>词潮</title>
+  <desc>浪形 W 图标：紫底，薄荷色双浪构成 W，右端一颗浅色圆点，底部一道深色浪</desc>
+  <rect width="512" height="512" rx="115" fill="#3C3489"/>
+  <path d="M0 384 C 51 360, 106 416, 170 388 C 210 370, 260 376, 310 390 C 380 410, 460 372, 512 388 L512 512 L0 512 Z" fill="#26215C"/>
+  <path d="M114 90 C 170 270, 219 270, 264 94 C 306 270, 354 270, 398 90" fill="none" stroke="#5DCAA5" stroke-width="42" stroke-linecap="round"/>
+  <circle cx="398" cy="88" r="21" fill="#9FE1CB"/>
+</svg>
