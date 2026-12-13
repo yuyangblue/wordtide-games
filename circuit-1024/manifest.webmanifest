@@ -1,0 +1,21 @@
+{
+  "id": "./",
+  "name": "CIRCUIT // 1024",
+  "short_name": "CIRCUIT 1024",
+  "description": "旋转电路单元，让电力点亮整块电路板。43 个关卡、五篇章、逻辑门、多端点与每日挑战。",
+  "lang": "zh-CN",
+  "start_url": "./?sharecode=F5WOZRUT6L&src=pwa",
+  "scope": "./",
+  "display": "standalone",
+  "display_override": ["standalone", "minimal-ui"],
+  "orientation": "any",
+  "background_color": "#07090b",
+  "theme_color": "#0b1417",
+  "categories": ["games", "puzzle"],
+  "prefer_related_applications": false,
+  "icons": [
+    { "src": "assets/icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "assets/icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "assets/icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
