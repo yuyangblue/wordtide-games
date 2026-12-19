@@ -1,0 +1,9 @@
+# 本地临时产物，不入库
+shots/
+backups/
+dist/
+node_modules/
+.workbuddy/
+
+# 压缩包走 Release，不进版本库
+*.zip
